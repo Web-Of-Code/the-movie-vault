@@ -1,0 +1,26 @@
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+# Pack caches and media never go in the repo; only pack data files do.
+packs/**/.cache/
+packs/*/Films/
+packs/*/Series/
+
+# build output and keys
+node_modules/
+dist/
+release/
+target/
+build/
+out/
+publish/
+staging/
+third_party/
+.gradle/
+keys/
+*.keystore
+local.properties
+__pycache__/
+.venv/

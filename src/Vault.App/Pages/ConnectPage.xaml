@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--  Client mode's set-up (phase 104): built in code (ConnectPage.xaml.cs) from ConnectFlow's steps.  -->
+<Page
+    x:Class="Vault.App.Pages.ConnectPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource VaultBgBrush}">
+    <Grid x:Name="Host" />
+</Page>

@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Movie Vault: a 10-foot WinUI 3 shell, unpackaged (plain .exe), set up the same way as PlayME. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>Vault.App</RootNamespace>
+    <AssemblyName>TheMovieVault</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishTrimmed>False</PublishTrimmed>
+    <!-- Bundle LibVLC for the architecture being built only (x64: about 100 MB instead of 300 MB for all three). -->
+    <VlcWindowsX64Enabled>$([System.String]::Equals('$(RuntimeIdentifier)', 'win-x64'))</VlcWindowsX64Enabled>
+    <VlcWindowsArm64Enabled>$([System.String]::Equals('$(RuntimeIdentifier)', 'win-arm64'))</VlcWindowsArm64Enabled>
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Halftone.png" CopyToOutputDirectory="PreserveNewest" />
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only the Windows App SDK pieces a WinUI app uses (no AI/ML/Search/Widgets), as in PlayME. -->
+    <!-- Pinned (was "*"): a floating version asked the feed on every restore and could change the build silently. -->
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Base" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.6.5" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- LibVLC: the default player, with every codec built in, so playback never depends on what the PC has installed. -->
+    <PackageReference Include="LibVLCSharp.WinUI" Version="3.10.2" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />
+    <!-- LibVLCSharp.WinUI asks for the old all-in-one Windows App SDK 1.7 package; the 2.6.5 pieces above already provide it. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250909003" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vault.Core\Vault.Core.csproj" />
+    <ProjectReference Include="..\Vault.Packs\Vault.Packs.csproj" />
+    <ProjectReference Include="..\Vault.Library\Vault.Library.csproj" />
+    <ProjectReference Include="..\Vault.Master\Vault.Master.csproj" />
+  </ItemGroup>
+
+  <!-- "dotnet publish" of an unpackaged WinUI app can leave out the compiled XAML (.xbf) and the app's resource index. Add them if missing. -->
+  <Target Name="IncludeWinUiResourcesInPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <!-- Assets and the Windows App SDK's own .pri files are already published; only these two can be missing. -->
+      <WinUiResource Include="$(OutDir)**\*.xbf;$(OutDir)$(AssemblyName).pri" />
+      <ResolvedFileToPublish Include="@(WinUiResource)">
+        <RelativePath>$([MSBuild]::MakeRelative('$(OutDir)', '%(FullPath)'))</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

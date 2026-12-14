@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Vault.App.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource VaultBgBrush}"
+    NavigationCacheMode="Required">
+
+    <Grid>
+        <!-- Hero: the focused title's backdrop, cross-faded between two layers. -->
+        <Grid x:Name="Hero" Height="800" VerticalAlignment="Top">
+            <Border Background="{StaticResource VaultTintBrush}" />
+            <Border x:Name="HeroFallback" Opacity="0.75">
+                <Border.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.35" />
+                </Border.OpacityTransition>
+            </Border>
+            <Image
+                x:Name="HeroWatermark"
+                Width="560"
+                Margin="0,40,120,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Opacity="0.16">
+                <Image.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.35" />
+                </Image.OpacityTransition>
+            </Image>
+            <Image x:Name="HeroA" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0" Stretch="UniformToFill">
+                <Image.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.45" />
+                </Image.OpacityTransition>
+            </Image>
+            <Image x:Name="HeroB" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0" Stretch="UniformToFill">
+                <Image.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.45" />
+                </Image.OpacityTransition>
+            </Image>
+            <!-- Darken the left for the text, and fade the bottom into the page. -->
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="#F5090B12" />
+                        <GradientStop Offset="0.38" Color="#C8090B12" />
+                        <GradientStop Offset="0.75" Color="#00090B12" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#66090B12" />
+                        <GradientStop Offset="0.3" Color="#00090B12" />
+                        <GradientStop Offset="0.62" Color="#33090B12" />
+                        <GradientStop Offset="0.92" Color="#FF090B12" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+        </Grid>
+
+        <!-- The vault's name, alone above the titles (Phase 114). Everything else is in the vault menu (Menu). -->
+        <StackPanel
+            Margin="72,34,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Orientation="Horizontal"
+            Spacing="18">
+            <Image x:Name="BrandLogo" Width="54" Height="54" />
+            <TextBlock
+                x:Name="PackName"
+                VerticalAlignment="Center"
+                CharacterSpacing="160"
+                FontFamily="{StaticResource VaultDisplayFont}"
+                FontSize="26"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource VaultTextBrush}" />
+        </StackPanel>
+
+        <!-- What the focused title is. -->
+        <StackPanel
+            Width="980"
+            Margin="96,190,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Spacing="14">
+            <Grid x:Name="HeroLogoBox" Height="150">
+                <Grid.ScaleTransition>
+                    <Vector3Transition Duration="0:0:0.3" />
+                </Grid.ScaleTransition>
+                <Image
+                    x:Name="HeroLogo"
+                    MaxWidth="560"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Bottom"
+                    Stretch="Uniform" />
+                <TextBlock
+                    x:Name="HeroTitle"
+                    VerticalAlignment="Bottom"
+                    FontFamily="{StaticResource VaultDisplayFont}"
+                    FontSize="68"
+                    FontWeight="Bold"
+                    Foreground="{StaticResource VaultTextBrush}"
+                    LineHeight="72"
+                    MaxLines="2"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="WrapWholeWords" />
+            </Grid>
+            <StackPanel x:Name="HeroDetails" Spacing="14">
+                <StackPanel.TranslationTransition>
+                    <Vector3Transition Duration="0:0:0.3" />
+                </StackPanel.TranslationTransition>
+            <TextBlock x:Name="HeroMeta" FontSize="22" Foreground="{StaticResource VaultTextBrush}" />
+            <TextBlock x:Name="HeroGenres" FontSize="19" Foreground="{StaticResource VaultMutedBrush}" />
+            <TextBlock
+                x:Name="HeroOverview"
+                FontSize="22"
+                Foreground="{StaticResource VaultMutedBrush}"
+                LineHeight="32"
+                MaxLines="3"
+                TextTrimming="WordEllipsis"
+                TextWrapping="WrapWholeWords">
+                <TextBlock.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.2" />
+                </TextBlock.OpacityTransition>
+            </TextBlock>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Shelves. The focused shelf scrolls to the top of this area. The area starts high (compact hero) and is
+             pushed down by CompactShift while the first shelf is at the top, so the full hero shows there.
+             The scrollbar shows only while the mouse moves. -->
+        <Grid x:Name="ShelvesArea" Margin="0,380,0,0" Translation="0,180,0">
+            <Grid.TranslationTransition>
+                <Vector3Transition Duration="0:0:0.3" />
+            </Grid.TranslationTransition>
+        <ScrollViewer
+            x:Name="ShelvesScroll"
+            BringIntoViewOnFocusChange="False"
+            HorizontalScrollMode="Disabled"
+            IsTabStop="False"
+            VerticalScrollBarVisibility="Auto"
+            VerticalScrollMode="Enabled">
+            <StackPanel x:Name="ShelvesPanel" Padding="0,0,0,420" Spacing="6" />
+        </ScrollViewer>
+        </Grid>
+
+        <TextBlock
+            x:Name="EmptyText"
+            Margin="96,620,96,0"
+            FontSize="26"
+            Foreground="{StaticResource VaultMutedBrush}"
+            TextWrapping="WrapWholeWords"
+            Visibility="Collapsed" />
+    </Grid>
+</Page>

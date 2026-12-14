@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="Vault.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Palette from the vault logo: dark brushed steel with an electric blue to violet glow. -->
+            <Color x:Key="VaultBgColor">#FF090B12</Color>
+            <Color x:Key="VaultSurfaceColor">#FF141826</Color>
+            <Color x:Key="VaultSteelColor">#FF2A3142</Color>
+            <Color x:Key="VaultTextColor">#FFEEF1F8</Color>
+            <Color x:Key="VaultMutedColor">#FF9AA3B8</Color>
+            <Color x:Key="VaultBlueColor">#FF2F80FF</Color>
+            <Color x:Key="VaultVioletColor">#FFA23CFF</Color>
+
+            <Color x:Key="SystemAccentColor">#FF2F80FF</Color>
+            <Color x:Key="SystemAccentColorLight1">#FF5A9AFF</Color>
+            <Color x:Key="SystemAccentColorLight2">#FF84B4FF</Color>
+            <Color x:Key="SystemAccentColorLight3">#FFADCDFF</Color>
+            <Color x:Key="SystemAccentColorDark1">#FF1F66D6</Color>
+            <Color x:Key="SystemAccentColorDark2">#FF164EA8</Color>
+            <Color x:Key="SystemAccentColorDark3">#FF0E377A</Color>
+
+            <SolidColorBrush x:Key="VaultBgBrush" Color="{StaticResource VaultBgColor}" />
+            <SolidColorBrush x:Key="VaultSurfaceBrush" Color="{StaticResource VaultSurfaceColor}" />
+            <SolidColorBrush x:Key="VaultSteelBrush" Color="{StaticResource VaultSteelColor}" />
+            <SolidColorBrush x:Key="VaultTextBrush" Color="{StaticResource VaultTextColor}" />
+            <SolidColorBrush x:Key="VaultMutedBrush" Color="{StaticResource VaultMutedColor}" />
+            <LinearGradientBrush x:Key="VaultGlowBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="{StaticResource VaultBlueColor}" />
+                <GradientStop Offset="1" Color="{StaticResource VaultVioletColor}" />
+            </LinearGradientBrush>
+
+            <!-- Follows the focused title's era (Services/EraPalette.cs). -->
+            <SolidColorBrush x:Key="VaultTintBrush" Color="#FF0E1222" />
+
+            <FontFamily x:Key="VaultDisplayFont">Segoe UI Variable Display</FontFamily>
+            <FontFamily x:Key="VaultTextFont">Segoe UI Variable Text</FontFamily>
+
+            <Style x:Key="ShelfTitleStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource VaultDisplayFont}" />
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource VaultTextBrush}" />
+            </Style>
+
+            <!-- A bare focusable button: the content draws everything, focus is shown by FocusRows (scale + glow ring). -->
+            <Style x:Key="TileButtonStyle" TargetType="Button">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="UseSystemFocusVisuals" Value="False" />
+                <Setter Property="IsTabStop" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter Content="{TemplateBinding Content}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Phase 123: a menu row or panel line that the mouse can click; never takes focus (the keyboard and controller keep theirs). -->
+            <Style x:Key="VaultRowButtonStyle" TargetType="Button">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="AllowFocusOnInteraction" Value="False" />
+                <Setter Property="UseSystemFocusVisuals" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter Background="Transparent" Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Phase 123: the corner Menu and Guide buttons for the mouse. -->
+            <Style x:Key="VaultMouseButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="Padding" Value="20,10" />
+                <Setter Property="CornerRadius" Value="22" />
+                <Setter Property="Background" Value="#CC141826" />
+                <Setter Property="BorderBrush" Value="{StaticResource VaultGlowBrush}" />
+                <Setter Property="BorderThickness" Value="1.5" />
+                <Setter Property="Foreground" Value="{StaticResource VaultTextBrush}" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="AllowFocusOnInteraction" Value="False" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

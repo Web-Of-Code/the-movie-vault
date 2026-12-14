@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Customize this vault (Phase 115): the vault's shelves, then "Opens in" and "Reset to default". Rows and the
+    on-screen keyboard (renaming a shelf) are drawn in code from CustomizeModel. Button hints show on this screen only.
+-->
+<Page
+    x:Class="Vault.App.Pages.CustomizePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource VaultBgBrush}">
+
+    <Grid Padding="96,56,96,48">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="10">
+            <TextBlock
+                CharacterSpacing="260"
+                FontFamily="{StaticResource VaultDisplayFont}"
+                FontSize="20"
+                Foreground="{StaticResource VaultMutedBrush}"
+                Text="CUSTOMIZE THIS VAULT" />
+            <TextBlock
+                x:Name="VaultName"
+                FontFamily="{StaticResource VaultDisplayFont}"
+                FontSize="52"
+                FontWeight="Bold"
+                Foreground="{StaticResource VaultTextBrush}" />
+            <TextBlock
+                FontSize="20"
+                Foreground="{StaticResource VaultMutedBrush}"
+                Text="Changes are saved in this vault at once, and the master shows them too."
+                TextWrapping="WrapWholeWords" />
+        </StackPanel>
+
+        <ScrollViewer
+            x:Name="ListScroll"
+            Grid.Row="1"
+            Margin="0,32,0,24"
+            HorizontalScrollMode="Disabled"
+            IsTabStop="False"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="List" MaxWidth="1100" HorizontalAlignment="Left" Spacing="8" />
+        </ScrollViewer>
+
+        <!-- Renaming a shelf: the name as typed, then the keys. -->
+        <StackPanel
+            x:Name="Rename"
+            Grid.Row="1"
+            Margin="0,32,0,24"
+            Spacing="24"
+            Visibility="Collapsed">
+            <TextBlock
+                x:Name="RenameLabel"
+                FontSize="22"
+                Foreground="{StaticResource VaultMutedBrush}" />
+            <TextBlock
+                x:Name="RenameText"
+                FontFamily="{StaticResource VaultDisplayFont}"
+                FontSize="48"
+                FontWeight="Bold"
+                Foreground="{StaticResource VaultTextBrush}" />
+            <StackPanel x:Name="Keys" Spacing="10" />
+        </StackPanel>
+
+        <TextBlock
+            x:Name="Hints"
+            Grid.Row="2"
+            FontSize="20"
+            Foreground="{StaticResource VaultMutedBrush}"
+            TextWrapping="WrapWholeWords" />
+    </Grid>
+</Page>

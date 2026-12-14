@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vault.App/Vault.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/Vault.Cli/Vault.Cli.csproj" />
+    <Project Path="src/Vault.Core/Vault.Core.csproj" />
+    <Project Path="src/Vault.Launcher/Vault.Launcher.csproj" />
+    <Project Path="src/Vault.Library/Vault.Library.csproj" />
+    <Project Path="src/Vault.Master/Vault.Master.csproj" />
+    <Project Path="src/Vault.Packs/Vault.Packs.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vault.Tests/Vault.Tests.csproj" />
+  </Folder>
+</Solution>

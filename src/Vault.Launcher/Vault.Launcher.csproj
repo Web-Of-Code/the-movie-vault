@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    "The Movie Vault.exe" at the root of the portable folder: starts App\TheMovieVault.exe with this folder as the vault.
+    Published with Native AOT, so it is one small file that needs no .NET install.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>The Movie Vault</AssemblyName>
+    <RootNamespace>Vault.Launcher</RootNamespace>
+    <ApplicationIcon>..\Vault.App\Assets\AppIcon.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Keep the build machine's folder out of the exe: store only the .pdb file name. -->
+    <LinkerArg Include="/PDBALTPATH:%_PDB%" />
+  </ItemGroup>
+</Project>

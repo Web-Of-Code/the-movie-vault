@@ -1,0 +1,49 @@
+{
+  // The X-Men collection pack. Only this folder knows about X-Men; the engine reads it as data.
+  // Media goes in Films\ and Series\ next to this file, for example:
+  //   Films\X2 (2003)\X2 (2003).mkv
+  //   Films\X-Men Days of Future Past (2014)\X-Men Days of Future Past (2014) {edition-Rogue Cut}.mkv
+  //   Series\X-Men '97\Season 01\X-Men '97 - S01E01.mkv
+  "schema": 1,
+  "id": "xmen",
+  "name": "X-Men",
+  "description": "The X-Men films and X-Men '97.",
+  "version": "0.1.0",
+  "media": { "films": "Films", "series": "Series" },
+  "orderings": [
+    { "id": "release", "name": "Release order", "description": "In the order they came out." },
+    { "id": "chronological", "name": "Chronological", "description": "By when the story takes place. X-Men '97 is its own continuity and is left out." }
+  ],
+  "entries": [
+    { "id": "xmen", "kind": "Film", "title": "X-Men", "year": 2000, "tmdbId": 36657,
+      "aliases": ["X-Men 1"], "order": { "release": 1, "chronological": 6 }, "era": "classic", "branch": "original" },
+    { "id": "x2", "kind": "Film", "title": "X2", "year": 2003, "tmdbId": 36658,
+      "aliases": ["X2: X-Men United", "X-Men 2", "X-Men United"], "order": { "release": 2, "chronological": 7 }, "era": "classic", "branch": "original" },
+    { "id": "last-stand", "kind": "Film", "title": "X-Men: The Last Stand", "year": 2006, "tmdbId": 36668,
+      "aliases": ["X-Men 3", "X-Men 3: The Last Stand", "The Last Stand"], "order": { "release": 3, "chronological": 8 }, "era": "classic", "branch": "original" },
+    { "id": "origins-wolverine", "kind": "Film", "title": "X-Men Origins: Wolverine", "year": 2009, "tmdbId": 2080,
+      "aliases": ["Wolverine Origins"], "order": { "release": 4, "chronological": 3 }, "era": "wolverine", "branch": "original" },
+    { "id": "first-class", "kind": "Film", "title": "X-Men: First Class", "year": 2011, "tmdbId": 49538,
+      "aliases": ["First Class"], "order": { "release": 5, "chronological": 1 }, "era": "retro", "branch": "original" },
+    { "id": "the-wolverine", "kind": "Film", "title": "The Wolverine", "year": 2013, "tmdbId": 76170,
+      "aliases": [], "order": { "release": 6, "chronological": 9 }, "era": "wolverine", "branch": "original" },
+    { "id": "dofp", "kind": "Film", "title": "X-Men: Days of Future Past", "year": 2014, "tmdbId": 127585,
+      "aliases": ["Days of Future Past"], "order": { "release": 7, "chronological": 2 }, "era": "retro", "branch": "reset" },
+    { "id": "deadpool", "kind": "Film", "title": "Deadpool", "year": 2016, "tmdbId": 293660, "optional": true,
+      "aliases": [], "order": { "release": 8, "chronological": 10 }, "era": "deadpool", "branch": "deadpool" },
+    { "id": "apocalypse", "kind": "Film", "title": "X-Men: Apocalypse", "year": 2016, "tmdbId": 246655,
+      "aliases": ["Apocalypse"], "order": { "release": 9, "chronological": 4 }, "era": "retro", "branch": "revised" },
+    { "id": "logan", "kind": "Film", "title": "Logan", "year": 2017, "tmdbId": 263115,
+      "aliases": [], "order": { "release": 10, "chronological": 13 }, "era": "logan", "branch": "logan" },
+    { "id": "deadpool-2", "kind": "Film", "title": "Deadpool 2", "year": 2018, "tmdbId": 383498, "optional": true,
+      "aliases": ["Once Upon a Deadpool"], "order": { "release": 11, "chronological": 11 }, "era": "deadpool", "branch": "deadpool" },
+    { "id": "dark-phoenix", "kind": "Film", "title": "Dark Phoenix", "year": 2019, "tmdbId": 320288,
+      "aliases": ["X-Men: Dark Phoenix"], "order": { "release": 12, "chronological": 5 }, "era": "retro", "branch": "revised" },
+    { "id": "new-mutants", "kind": "Film", "title": "The New Mutants", "year": 2020, "tmdbId": 340102, "optional": true,
+      "aliases": ["New Mutants"], "order": { "release": 13, "chronological": 12 }, "era": "horror", "branch": "revised" },
+    { "id": "deadpool-wolverine", "kind": "Film", "title": "Deadpool & Wolverine", "year": 2024, "tmdbId": 533535, "optional": true,
+      "aliases": ["Deadpool 3"], "order": { "release": 14, "chronological": 14 }, "era": "deadpool", "branch": "mcu" },
+    { "id": "xmen-97", "kind": "Series", "title": "X-Men '97", "year": 2024, "tmdbId": 138502,
+      "aliases": ["XMen 97"], "order": { "release": 15 }, "era": "animated", "branch": "animated" }
+  ]
+}

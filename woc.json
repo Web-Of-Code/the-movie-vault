@@ -1,0 +1,10 @@
+{
+  "name": "The Movie Vault",
+  "tagline": "A portable, controller-driven library for your own films and shows.",
+  "platform": "Windows",
+  "stack": "C#, WinUI 3, .NET 10, LibVLC",
+  "licence": "MIT",
+  "beta": false,
+  "group": null,
+  "site": "https://github.com/Web-Of-Code"
+}

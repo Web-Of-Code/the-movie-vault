@@ -1,0 +1,14 @@
+{
+  // Era palettes. Each pack entry's "era" picks one; the UI's glow, focus ring and backdrop tint follow the focused title.
+  // accent → accent2 is the glow gradient; tint colours the page behind the artwork.
+  "schema": 1,
+  "eras": {
+    "classic":   { "name": "The first trilogy",     "accent": "#3D7BFF", "accent2": "#7FB2FF", "tint": "#0D1A36" },
+    "wolverine": { "name": "Wolverine",             "accent": "#E3A11B", "accent2": "#5C6B80", "tint": "#1C1608" },
+    "retro":     { "name": "Back in time",          "accent": "#FF6A3D", "accent2": "#C33CFF", "tint": "#22102A" },
+    "deadpool":  { "name": "Deadpool",              "accent": "#E0242B", "accent2": "#FF7A59", "tint": "#2A080C" },
+    "logan":     { "name": "Logan",                 "accent": "#C98A3B", "accent2": "#E8C07A", "tint": "#26190B" },
+    "horror":    { "name": "The New Mutants",       "accent": "#3FBF9F", "accent2": "#2D5F8A", "tint": "#081C1B" },
+    "animated":  { "name": "Animated",              "accent": "#FFC21A", "accent2": "#2E7BFF", "tint": "#0B1A3A" }
+  }
+}

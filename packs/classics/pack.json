@@ -1,0 +1,31 @@
+{
+  // Starter pack: public-domain classics. No media comes with it: put your own copies in Films\ next to this file,
+  // named "Title (Year).ext" (for example "Films\Nosferatu (1922)\Nosferatu (1922).mp4"), then run a scan.
+  // Copy this folder to start a pack for your own films; only the entries you list are shown.
+  "schema": 1,
+  "id": "classics",
+  "name": "Classics",
+  "description": "Public-domain films: silent cinema, screwball comedy, noir and drive-in horror.",
+  "version": "1.0.0",
+  "media": { "films": "Films" },
+  "orderings": [
+    { "id": "release", "name": "Release order", "description": "In the order they came out." },
+    { "id": "az", "name": "A–Z", "description": "By title, ignoring a leading The, A or An." }
+  ],
+  "collections": [
+    { "id": "silent", "name": "Silent era", "description": "Before sound." },
+    { "id": "comedy", "name": "Comedy", "description": "Fast talk and slapstick." },
+    { "id": "noir", "name": "Noir and thrillers", "description": "Bad luck, worse decisions." },
+    { "id": "horror", "name": "Horror", "description": "Vampires, ghouls and haunted houses." }
+  ],
+  "entries": [
+    { "id": "nosferatu", "kind": "Film", "title": "Nosferatu", "year": 1922, "aliases": [], "order": { "release": 10, "az": 60 }, "collections": ["silent", "horror"] },
+    { "id": "the-general", "kind": "Film", "title": "The General", "year": 1926, "aliases": [], "order": { "release": 20, "az": 40 }, "collections": ["silent", "comedy"] },
+    { "id": "metropolis", "kind": "Film", "title": "Metropolis", "year": 1927, "aliases": [], "order": { "release": 30, "az": 50 }, "collections": ["silent"] },
+    { "id": "his-girl-friday", "kind": "Film", "title": "His Girl Friday", "year": 1940, "aliases": [], "order": { "release": 40, "az": 30 }, "collections": ["comedy"] },
+    { "id": "detour", "kind": "Film", "title": "Detour", "year": 1945, "aliases": [], "order": { "release": 50, "az": 20 }, "collections": ["noir"] },
+    { "id": "house-on-haunted-hill", "kind": "Film", "title": "House on Haunted Hill", "year": 1959, "aliases": [], "order": { "release": 60, "az": 25 }, "collections": ["horror"] },
+    { "id": "charade", "kind": "Film", "title": "Charade", "year": 1963, "aliases": [], "order": { "release": 70, "az": 10 }, "collections": ["comedy", "noir"] },
+    { "id": "night-of-the-living-dead", "kind": "Film", "title": "Night of the Living Dead", "year": 1968, "aliases": [], "order": { "release": 80, "az": 55 }, "collections": ["horror"] }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  // The branching timeline map. Lanes are drawn in this order, top to bottom.
+  // "from" + "forkYear": where a branch splits off its parent. Events place a pack entry on a lane at the year
+  // its story mostly takes place; an entry may appear more than once (Days of Future Past is in two years at once).
+  // Story years are a fan-consensus first draft: edit freely.
+  "schema": 1,
+  "branches": [
+    { "id": "original", "name": "Original timeline", "color": "#4F8BFF",
+      "description": "The first films, from 1962 to a dark future in 2023." },
+    { "id": "logan", "name": "Logan's future", "color": "#D39A4A", "from": "original", "forkYear": 2023,
+      "description": "A lonely road where most mutants are gone. How it connects is left open." },
+    { "id": "reset", "name": "Days of Future Past", "color": "#B35CFF", "from": "original", "forkYear": 1973,
+      "description": "Wolverine's mind goes back to 1973 and changes history." },
+    { "id": "revised", "name": "Revised timeline", "color": "#8F7CFF", "from": "reset", "forkYear": 1973,
+      "description": "Everything after the change: Apocalypse, the Phoenix and the New Mutants." },
+    { "id": "deadpool", "name": "Deadpool", "color": "#E03A3E", "from": "revised", "forkYear": 2016,
+      "description": "Same world, different rules. The fourth wall is optional." },
+    { "id": "mcu", "name": "Into the multiverse", "color": "#F2B33D", "from": "deadpool", "forkYear": 2024,
+      "description": "Deadpool crosses over, and brings a Wolverine with him." },
+    { "id": "animated", "name": "Animated universe", "color": "#FFC21A",
+      "description": "Its own continuity, picking up where the 1990s animated series left off." }
+  ],
+  "events": [
+    { "entry": "first-class", "branch": "original", "storyYear": 1962, "label": "1962" },
+    { "entry": "origins-wolverine", "branch": "original", "storyYear": 1979, "label": "1845–1979" },
+    { "entry": "xmen", "branch": "original", "storyYear": 2000, "label": "The near future" },
+    { "entry": "x2", "branch": "original", "storyYear": 2003 },
+    { "entry": "last-stand", "branch": "original", "storyYear": 2006 },
+    { "entry": "the-wolverine", "branch": "original", "storyYear": 2013 },
+    { "entry": "dofp", "branch": "original", "storyYear": 2023, "label": "2023: the war", "note": "The future that sends Logan back." },
+    { "entry": "logan", "branch": "logan", "storyYear": 2029 },
+    { "entry": "dofp", "branch": "reset", "storyYear": 1973, "label": "1973: the change", "note": "Mystique is stopped in Paris." },
+    { "entry": "apocalypse", "branch": "revised", "storyYear": 1983 },
+    { "entry": "dark-phoenix", "branch": "revised", "storyYear": 1992 },
+    { "entry": "new-mutants", "branch": "revised", "storyYear": 2020 },
+    { "entry": "deadpool", "branch": "deadpool", "storyYear": 2016 },
+    { "entry": "deadpool-2", "branch": "deadpool", "storyYear": 2018 },
+    { "entry": "deadpool-wolverine", "branch": "mcu", "storyYear": 2024 },
+    { "entry": "xmen-97", "branch": "animated", "storyYear": 1997 }
+  ]
+}
